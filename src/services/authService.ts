@@ -1,66 +1,32 @@
 import api, { getApiErrorMessage } from "../api";
 import type {
-  ForgotPasswordRequest,
   InviteMemberRequest,
+  ForgotPasswordRequest,
   LoginRequest,
   LogoutRequest,
-  RegisterRequest,
-  ResendOtpRequest,
-  ResetPasswordRequest,
   SetPasswordRequest,
   VerifyInviteRequest,
   VerifyForgotOtpRequest,
-  VerifyOtpRequest,
+  ResetPasswordRequest,
 } from "../types/types";
 
 export { getApiErrorMessage };
 
 export const authService = {
-  async Register(data: RegisterRequest) {
-    const res = await api.post("/auth/admin/register", {
-      name: data.name,
-      email: data.email,
-      password: data.password,
-      confirmPassword: data.confirmPassword,
-    });
-
-    return res.data;
+  async forgotPassword(data: ForgotPasswordRequest) {
+    return (await api.post("/auth/forgot-password", data)).data;
   },
-
-  async verifyOtp(data: VerifyOtpRequest) {
-    const res = await api.post("/auth/verify-otp", {
-      email: data.token,
-      otp: data.otp,
-    });
-
-    return res.data;
+  async resendForgotOtp(data: ForgotPasswordRequest) {
+    return (await api.post("/auth/resend-forgot-otp", data)).data;
   },
   async verifyForgotOtp(data: VerifyForgotOtpRequest) {
-  const res = await api.post("/auth/verify-forgot-otp", data);
-
- return res.data;
-},
-
+    return (await api.post("/auth/verify-forgot-otp", data)).data;
+  },
+  async resetPassword(data: ResetPasswordRequest) {
+    return (await api.post("/auth/reset-password", data)).data;
+  },
   async Login(data: LoginRequest) {
     const res = await api.post("/auth/login", data);
-    return res.data;
-  },
-
-  async ResendOtp(data: ResendOtpRequest) {
-    const res = await api.post("/auth/resend-otp", {
-      email: data.token,
-    });
-
-    return res.data;
-  },
-
-  async ResetPassword(data: ResetPasswordRequest) {
-    const res = await api.post("/auth/reset-password", data);
-    return res.data;
-  },
-
-  async ForgotPassword(data: ForgotPasswordRequest) {
-    const res = await api.post("/auth/forgot-password", data);
     return res.data;
   },
 

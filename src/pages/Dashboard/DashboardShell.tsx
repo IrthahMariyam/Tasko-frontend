@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  Bell,
-  ChevronDown,
   LogOut,
-  Moon,
   Sparkles,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -86,12 +83,6 @@ export default function DashboardShell({ children, navItems, userName, userRole 
             </div>
 
             <div className="flex items-center gap-3">
-              <button className="rounded-full p-2 text-slate-600 transition hover:bg-slate-100" title="Toggle theme" type="button">
-                <Moon className="h-5 w-5" />
-              </button>
-              <button className="rounded-full p-2 text-slate-600 transition hover:bg-slate-100" title="Notifications" type="button">
-                <Bell className="h-5 w-5" />
-              </button>
               <div className="flex items-center gap-3">
                 <div className="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
                   {userName
@@ -104,7 +95,6 @@ export default function DashboardShell({ children, navItems, userName, userRole 
                   <p className="text-sm font-semibold text-slate-900">{userName}</p>
                   {userRole ? <p className="text-xs text-slate-500">{userRole}</p> : null}
                 </div>
-                <ChevronDown className="hidden h-4 w-4 text-slate-400 sm:block" />
               </div>
             </div>
           </header>

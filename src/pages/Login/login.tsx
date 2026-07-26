@@ -104,12 +104,6 @@ export default function Login() {
               </div>
             </div>
 
-            <div className="flex justify-end">
-              <Link className="text-sm font-medium text-blue-600 hover:text-blue-700" to="/forgot-password">
-                Forgot Password?
-              </Link>
-            </div>
-
             <button
               className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition duration-200 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isLoading}
@@ -118,14 +112,11 @@ export default function Login() {
             >
               {isLoading ? "Signing in..." : "Login"}
             </button>
+            <div className="text-center">
+              <Link className="text-sm font-medium text-blue-600 hover:text-blue-700" to="/forgot-password">Forgot password?</Link>
+            </div>
           </div>
 
-          <div className="mt-6 text-center text-sm text-gray-500">
-            New to Tasko?{" "}
-            <Link className="font-medium text-blue-600 hover:text-blue-700" to="/register">
-              Create an account
-            </Link>
-          </div>
         </div>
 
         <div className="hidden flex-1 items-center justify-center lg:flex">

@@ -45,9 +45,9 @@ api.interceptors.response.use(
 
     // Avoid infinite loops by checking a retry flag
     if (error.response?.status === 401 && !originalRequest._retry) {
-      // Don't refresh if the request was specifically login/logout/register
+      // Don't refresh if the request was specifically login/logout.
       const url = originalRequest.url ?? "";
-      if (url.includes("/auth/login") || url.includes("/auth/logout") || url.includes("/auth/admin/register")) {
+      if (url.includes("/auth/login") || url.includes("/auth/logout")) {
         return Promise.reject(error);
       }
 

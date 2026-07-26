@@ -76,7 +76,7 @@ const aboutCards = [
   },
   {
     title: "Secure access",
-    desc: "Role-based access and verified admin signup from the start.",
+    desc: "Role-based access keeps every workspace secure.",
     icon: Shield,
   },
 ];
@@ -115,12 +115,6 @@ export default function TaskoLanding() {
             </a>
             <Link className="text-slate-600 transition hover:text-blue-600" to="/login">
               Login
-            </Link>
-            <Link
-              className="rounded-md bg-blue-600 px-5 py-2 font-semibold text-white shadow-sm transition hover:bg-blue-700"
-              to="/register"
-            >
-              Sign up
             </Link>
           </div>
         </div>
@@ -161,7 +155,7 @@ export default function TaskoLanding() {
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle className="h-5 w-5 text-emerald-500" />
-              OTP verified signup
+              Invitation-only access
             </span>
           </div>
         </div>
@@ -277,12 +271,9 @@ export default function TaskoLanding() {
           <div className="rounded-2xl bg-blue-600 p-12 shadow-2xl">
             <h2 className="mb-4 text-4xl font-bold text-white">Ready to manage work clearly?</h2>
             <p className="mb-8 text-xl text-blue-100">
-              Create your Tasko account or login to continue your workspace.
+              Sign in to continue to your workspace.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Link className="rounded-md bg-white px-8 py-4 text-lg font-semibold text-blue-600 shadow-lg transition hover:bg-slate-50" to="/register">
-                Create account
-              </Link>
               <Link className="rounded-md border-2 border-blue-300 bg-blue-700 px-8 py-4 text-lg font-semibold text-white transition hover:bg-blue-800" to="/login">
                 Login
               </Link>
