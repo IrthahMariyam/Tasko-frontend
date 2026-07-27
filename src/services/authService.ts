@@ -45,6 +45,25 @@ export const authService = {
     return res.data;
   },
 
+  async getMembers(opts: { page?: number; limit?: number; search?: string } = {}){
+    const params: any = {};
+    if (opts.page) params.page = opts.page;
+    if (opts.limit) params.limit = opts.limit;
+    if (opts.search) params.search = opts.search;
+    const res = await api.get('admin/members', { params });
+    return res.data;
+  },
+
+  async blockMember(id: string) {
+    const res = await api.put(`/admin/members/${id}/block`);
+    return res.data;
+  },
+
+  async unblockMember(id: string) {
+    const res = await api.put(`/admin/members/${id}/unblock`);
+    return res.data;
+  },
+
   async inviteMember(data: InviteMemberRequest) {
     const res = await api.post("/admin/members/invite", data);
     return res.data;
