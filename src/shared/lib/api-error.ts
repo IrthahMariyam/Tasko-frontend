@@ -10,3 +10,4 @@ export function getApiErrorMessage(error: unknown): string {
 
   return error instanceof Error ? error.message : MESSAGES.common.somethingWentWrong;
 }
+ 

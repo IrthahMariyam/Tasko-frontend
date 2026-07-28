@@ -44,9 +44,10 @@ api.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as RetriableRequest | undefined;
 
-    // Avoid infinite loops by checking a retry flag
+    
+    
     if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
-      // Don't refresh if the request was specifically login/logout.
+      
       const url = originalRequest.url ?? "";
       if (url.includes("/auth/login") || url.includes("/auth/logout")) {
         return Promise.reject(error);
@@ -78,11 +79,11 @@ api.interceptors.response.use(
 
         const newAccessToken: string = response.data.data.accessToken;
 
-        // Update Authorization header for defaults and original request
+        
         api.defaults.headers.common["Authorization"] = `Bearer ${newAccessToken}`;
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
-        // Update Zustand store token and user
+        
         const currentAuth = UserAuth.getState();
         if (currentAuth.user) {
           currentAuth.login(currentAuth.user, newAccessToken);
@@ -92,7 +93,7 @@ api.interceptors.response.use(
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
-        // Clear tokens and log out the user on refresh failure
+        
         UserAuth.getState().logout();
         return Promise.reject(refreshError);
       } finally {
