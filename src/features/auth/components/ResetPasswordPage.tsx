@@ -4,6 +4,7 @@ import { AuthAlert } from "./AuthAlert";
 import { authService } from "../auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { resetPasswordSchema } from "../utils/validators";
+import { MESSAGES } from "../../../shared/constants/messages";
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ export default function ResetPasswordPage() {
   const submit = async () => {
     const result = resetPasswordSchema.safeParse({ newPassword, confirmPassword });
     if (!result.success) {
-      const errorMsg = result.error.issues[0]?.message || "Validation failed";
+      const errorMsg = result.error.issues[0]?.message || MESSAGES.common.validationFailed;
       setError(errorMsg);
       return;
     }
@@ -28,7 +29,7 @@ export default function ResetPasswordPage() {
     setError("");
     try {
       await authService.resetPassword({ email, newPassword, confirmPassword });
-      navigate("/login", { replace: true, state: { message: "Password reset successfully. Please login." } });
+      navigate("/login", { replace: true, state: { message: MESSAGES.auth.passwordResetSuccessful } });
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {

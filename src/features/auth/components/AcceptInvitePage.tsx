@@ -6,6 +6,7 @@ import { authService } from "../auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { TaskoBrand } from "../../dashboard/components/DashboardShell";
 import { setPasswordSchema } from "../utils/validators";
+import { MESSAGES } from "../../../shared/constants/messages";
 
 type InviteDetails = {
   name: string;
@@ -27,7 +28,7 @@ export default function AcceptInvitePage() {
   useEffect(() => {
     const verifyInvite = async () => {
       if (!token) {
-        setError("Invite token is missing");
+        setError(MESSAGES.auth.inviteTokenMissing);
         setIsVerifying(false);
         return;
       }
@@ -48,7 +49,7 @@ export default function AcceptInvitePage() {
   const handleSubmit = async () => {
     const result = setPasswordSchema.safeParse({ password, confirmPassword });
     if (!result.success) {
-      const errorMsg = result.error.issues[0]?.message || "Validation failed";
+      const errorMsg = result.error.issues[0]?.message || MESSAGES.common.validationFailed;
       setError(errorMsg);
       return;
     }
@@ -60,7 +61,7 @@ export default function AcceptInvitePage() {
         password,
         confirmPassword,
       });
-      navigate("/login", { replace: true, state: { message: "Password set successfully. Please login to Tasko." } });
+      navigate("/login", { replace: true, state: { message: MESSAGES.auth.passwordSetSuccessful } });
     } catch (caughtError) {
       setError(getApiErrorMessage(caughtError));
     } finally {

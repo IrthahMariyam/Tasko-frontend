@@ -4,6 +4,7 @@ import { AuthAlert } from "./AuthAlert";
 import { authService } from "../auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { forgotPasswordSchema } from "../utils/validators";
+import { MESSAGES } from "../../../shared/constants/messages";
 
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ export default function ForgotPasswordPage() {
   const submit = async () => {
     const result = forgotPasswordSchema.safeParse({ email: email.trim().toLowerCase() });
     if (!result.success) {
-      setError(result.error.issues[0]?.message || "Validation failed");
+      setError(result.error.issues[0]?.message || MESSAGES.common.validationFailed);
       return;
     }
     setLoading(true);

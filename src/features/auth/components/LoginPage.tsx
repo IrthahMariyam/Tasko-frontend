@@ -5,6 +5,7 @@ import { AuthAlert } from "./AuthAlert";
 import { useLogin } from "../hooks/useLogin";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { loginSchema } from "../utils/validators";
+import { MESSAGES } from "../../../shared/constants/messages";
 
 type LocationState = {
   message?: string;
@@ -22,7 +23,7 @@ export default function Login() {
   const handleSubmit = async () => {
     const result = loginSchema.safeParse({ email: email.trim(), password });
     if (!result.success) {
-      setError(result.error.issues[0]?.message || "Validation failed");
+      setError(result.error.issues[0]?.message || MESSAGES.common.validationFailed);
       return;
     }
 

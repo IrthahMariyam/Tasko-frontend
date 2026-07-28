@@ -3,6 +3,7 @@ import { ArrowRight, Mail, User, X } from "lucide-react";
 import { membersService } from "../api/users.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { inviteMemberSchema } from "../../auth/utils/validators";
+import { MESSAGES } from "../../../shared/constants/messages";
 
 type InviteMemberModalProps = {
   isOpen: boolean;
@@ -47,7 +48,7 @@ export default function InviteMemberModal({ isOpen, onClose, onSuccess }: Invite
     });
 
     if (!result.success) {
-      const errorMsg = result.error.issues[0]?.message || "Validation failed";
+      const errorMsg = result.error.issues[0]?.message || MESSAGES.common.validationFailed;
       setError(errorMsg);
       return;
     }
@@ -59,7 +60,7 @@ export default function InviteMemberModal({ isOpen, onClose, onSuccess }: Invite
         email: email.trim().toLowerCase(),
         role,
       });
-      setSuccess("Invitation sent successfully");
+      setSuccess(MESSAGES.users.invitationSentSuccessfully);
       setInviteLink(response.inviteLink ?? "");
       setName("");
       setEmail("");

@@ -5,6 +5,7 @@ import { AuthAlert } from "./AuthAlert";
 import { authService } from "../auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { verifyOtpSchema } from "../utils/validators";
+import { MESSAGES } from "../../../shared/constants/messages";
 
 export default function VerifyForgotOtpPage() {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ export default function VerifyForgotOtpPage() {
   const verify = async () => {
     const result = verifyOtpSchema.safeParse({ otp });
     if (!result.success) {
-      setError(result.error.issues[0]?.message || "Validation failed");
+      setError(result.error.issues[0]?.message || MESSAGES.common.validationFailed);
       return;
     }
     setLoading(true);
@@ -41,7 +42,7 @@ export default function VerifyForgotOtpPage() {
     setError("");
     try {
       const result = await authService.resendForgotOtp({ email });
-      setMessage(result.message ?? "OTP sent again");
+      setMessage(result.message ?? MESSAGES.auth.otpSentAgain);
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
