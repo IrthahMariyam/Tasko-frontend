@@ -3,15 +3,15 @@ import { MESSAGES } from "../../../shared/constants/messages";
 
 // Login validation
 export const loginSchema = z.object({
-  email: z.string().email(MESSAGES.validation.invalidEmailAddress),
-  password: z.string().min(1, MESSAGES.validation.passwordRequired),
+  email: z.email(MESSAGES.validation.invalidEmailAddress),
+  password: z.string().min(8, MESSAGES.validation.passwordRequired),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
 
 // Forgot Password validation
 export const forgotPasswordSchema = z.object({
-  email: z.string().email(MESSAGES.validation.invalidEmailAddress),
+  email: z.email(MESSAGES.validation.invalidEmailAddress),
 });
 
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
@@ -51,7 +51,7 @@ export type SetPasswordInput = z.infer<typeof setPasswordSchema>;
 // Invite Member validation
 export const inviteMemberSchema = z.object({
   name: z.string().min(1, MESSAGES.validation.nameRequired).min(2, MESSAGES.validation.nameMustBeAtLeastTwoCharacters),
-  email: z.string().email(MESSAGES.validation.invalidEmailAddress),
+  email: z.email(MESSAGES.validation.invalidEmailAddress),
   role: z.enum(["USER", "ADMIN"], { message: MESSAGES.validation.invalidRole }),
 });
 

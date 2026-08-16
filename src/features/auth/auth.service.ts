@@ -49,7 +49,4 @@ export const authService = {
     const res = await api.post("/auth/set-password", data);
     return res.data;
   },
-  
-  
-
 };

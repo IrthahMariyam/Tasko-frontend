@@ -49,7 +49,8 @@ export default function AcceptInvitePage() {
   const handleSubmit = async () => {
     const result = setPasswordSchema.safeParse({ password, confirmPassword });
     if (!result.success) {
-      const errorMsg = result.error.issues[0]?.message || MESSAGES.common.validationFailed;
+      const errorMsg =
+        result.error.issues[0]?.message || MESSAGES.common.validationFailed;
       setError(errorMsg);
       return;
     }
@@ -61,7 +62,10 @@ export default function AcceptInvitePage() {
         password,
         confirmPassword,
       });
-      navigate("/login", { replace: true, state: { message: MESSAGES.auth.passwordSetSuccessful } });
+      navigate("/login", {
+        replace: true,
+        state: { message: MESSAGES.auth.passwordSetSuccessful },
+      });
     } catch (caughtError) {
       setError(getApiErrorMessage(caughtError));
     } finally {
@@ -77,38 +81,65 @@ export default function AcceptInvitePage() {
         </div>
 
         <div className="mb-8 text-center">
-          <h1 className="mb-2 text-2xl font-bold text-gray-800">Set your password</h1>
-          <p className="text-sm text-gray-500">Complete your Tasko account setup.</p>
+          <h1 className="mb-2 text-2xl font-bold text-gray-800">
+            Set your password
+          </h1>
+          <p className="text-sm text-gray-500">
+            Complete your Tasko account setup.
+          </p>
         </div>
 
         {error ? <AuthAlert>{error}</AuthAlert> : null}
 
         {isVerifying ? (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600">Verifying invite...</div>
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600">
+            Verifying invite...
+          </div>
         ) : invite ? (
           <div className="space-y-5">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <div className="flex items-center gap-3 text-sm text-slate-700">
                 <User className="h-4 w-4 text-blue-600" />
-                <span className="font-semibold text-slate-900">{invite.name}</span>
+                <span className="font-semibold text-slate-900">
+                  {invite.name}
+                </span>
               </div>
               <div className="mt-2 flex items-center gap-3 text-sm text-slate-600">
                 <Mail className="h-4 w-4 text-blue-600" />
                 <span>{invite.email}</span>
               </div>
-              <p className="mt-2 text-xs font-semibold uppercase text-slate-500">{invite.role === "ADMIN" ? "Admin" : "Employee"}</p>
+              <p className="mt-2 text-xs font-semibold uppercase text-slate-500">
+                {invite.role === "ADMIN" ? "Admin" : "Employee"}
+              </p>
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700" htmlFor="invite-password">Password</label>
+              <label
+                className="mb-2 block text-sm font-medium text-gray-700"
+                htmlFor="invite-password"
+              >
+                Password
+              </label>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
-                <input className="block w-full rounded-lg border border-gray-300 py-3 pl-10 pr-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500" id="invite-password" onChange={(event) => setPassword(event.target.value)} placeholder="Create a password" type="password" value={password} />
+                <input
+                  className="block w-full rounded-lg border border-gray-300 py-3 pl-10 pr-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  id="invite-password"
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Create a password"
+                  type="password"
+                  value={password}
+                />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700" htmlFor="invite-confirm-password">Confirm Password</label>
+              <label
+                className="mb-2 block text-sm font-medium text-gray-700"
+                htmlFor="invite-confirm-password"
+              >
+                Confirm Password
+              </label>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
                 <input
@@ -125,14 +156,22 @@ export default function AcceptInvitePage() {
               </div>
             </div>
 
-            <button className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition duration-200 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50" disabled={isLoading} onClick={() => void handleSubmit()} type="button">
+            <button
+              className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition duration-200 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={isLoading}
+              onClick={() => void handleSubmit()}
+              type="button"
+            >
               {isLoading ? "Saving..." : "Set Password"}
             </button>
           </div>
         ) : null}
 
         <div className="mt-6 text-center">
-          <Link className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700" to="/login">
+          <Link
+            className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+            to="/login"
+          >
             <ArrowLeft className="h-4 w-4" />
             Back to Login
           </Link>

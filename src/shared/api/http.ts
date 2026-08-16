@@ -19,11 +19,14 @@ api.interceptors.request.use(
 
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 let isRefreshing = false;
-type QueuedRequest = { resolve: (token: string | null) => void; reject: (error: unknown) => void };
+type QueuedRequest = {
+  resolve: (token: string | null) => void;
+  reject: (error: unknown) => void;
+};
 type RetriableRequest = InternalAxiosRequestConfig & { _retry?: boolean };
 let failedQueue: QueuedRequest[] = [];
 
@@ -44,10 +47,11 @@ api.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as RetriableRequest | undefined;
 
-    
-    
-    if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
-      
+    if (
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry
+    ) {
       const url = originalRequest.url ?? "";
       if (url.includes("/auth/login") || url.includes("/auth/logout")) {
         return Promise.reject(error);
@@ -74,16 +78,15 @@ api.interceptors.response.use(
         const response = await axios.post(
           refreshUrl,
           {},
-          { withCredentials: true }
+          { withCredentials: true },
         );
 
         const newAccessToken: string = response.data.data.accessToken;
 
-        
-        api.defaults.headers.common["Authorization"] = `Bearer ${newAccessToken}`;
+        api.defaults.headers.common["Authorization"] =
+          `Bearer ${newAccessToken}`;
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
-        
         const currentAuth = UserAuth.getState();
         if (currentAuth.user) {
           currentAuth.login(currentAuth.user, newAccessToken);
@@ -93,7 +96,7 @@ api.interceptors.response.use(
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
-        
+
         UserAuth.getState().logout();
         return Promise.reject(refreshError);
       } finally {
@@ -102,7 +105,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

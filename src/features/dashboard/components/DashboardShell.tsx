@@ -1,8 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  LogOut,
-  Sparkles,
-} from "lucide-react";
+import { LogOut, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserAuth } from "../../auth/stores/authStore";
 
@@ -23,13 +20,22 @@ export type DashboardShellProps = {
 export function TaskoBrand() {
   return (
     <Link className="flex items-center gap-2 text-gray-900" to="/">
-      <img alt="Tasko logo" className="h-8 w-8 rounded-lg" src="/tasko-logo.svg" />
+      <img
+        alt="Tasko logo"
+        className="h-8 w-8 rounded-lg"
+        src="/tasko-logo.svg"
+      />
       <span className="text-base font-bold">Tasko</span>
     </Link>
   );
 }
 
-export default function DashboardShell({ children, navItems, userName, userRole }: DashboardShellProps) {
+export default function DashboardShell({
+  children,
+  navItems,
+  userName,
+  userRole,
+}: DashboardShellProps) {
   const navigate = useNavigate();
   const logout = UserAuth((state) => state.logout);
 
@@ -50,7 +56,9 @@ export default function DashboardShell({ children, navItems, userName, userRole 
             {navItems.map((item) => (
               <button
                 className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
-                  item.active ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  item.active
+                    ? "bg-blue-50 text-blue-700"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
                 key={item.label}
                 onClick={item.onClick}
@@ -63,7 +71,11 @@ export default function DashboardShell({ children, navItems, userName, userRole 
           </nav>
 
           <div className="border-t border-slate-200 px-5 py-5">
-            <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition hover:bg-red-50" onClick={handleLogout} type="button">
+            <button
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition hover:bg-red-50"
+              onClick={handleLogout}
+              type="button"
+            >
               <LogOut className="h-4 w-4" />
               <span>Logout</span>
             </button>
@@ -92,8 +104,12 @@ export default function DashboardShell({ children, navItems, userName, userRole 
                     .slice(0, 2)}
                 </div>
                 <div className="hidden leading-tight sm:block">
-                  <p className="text-sm font-semibold text-slate-900">{userName}</p>
-                  {userRole ? <p className="text-xs text-slate-500">{userRole}</p> : null}
+                  <p className="text-sm font-semibold text-slate-900">
+                    {userName}
+                  </p>
+                  {userRole ? (
+                    <p className="text-xs text-slate-500">{userRole}</p>
+                  ) : null}
                 </div>
               </div>
             </div>

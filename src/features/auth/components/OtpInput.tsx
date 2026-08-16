@@ -7,7 +7,10 @@ type OtpInputProps = {
 export function OtpInput({ value, onChange, onSubmit }: OtpInputProps) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-gray-700" htmlFor="otp">
+      <label
+        className="mb-2 block text-sm font-medium text-gray-700"
+        htmlFor="otp"
+      >
         OTP
       </label>
       <input

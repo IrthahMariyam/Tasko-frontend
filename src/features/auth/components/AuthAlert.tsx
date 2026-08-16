@@ -13,8 +13,12 @@ export function AuthAlert({ children, variant = "error" }: AuthAlertProps) {
       : "border-emerald-200 bg-emerald-50 text-emerald-700";
 
   return (
-    <div className={`mb-6 flex items-start gap-2 rounded-lg border px-4 py-3 ${styles}`}>
-      {variant === "error" ? <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0" /> : null}
+    <div
+      className={`mb-6 flex items-start gap-2 rounded-lg border px-4 py-3 ${styles}`}
+    >
+      {variant === "error" ? (
+        <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
+      ) : null}
       <span className="text-sm">{children}</span>
     </div>
   );

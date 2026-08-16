@@ -25,3 +25,4 @@ export const UserAuth = create<AuthState>((set) => ({
     set({ user: null, token: null });
   },
 }));
+

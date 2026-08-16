@@ -15,7 +15,8 @@ export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const { isLoading, login } = useLogin();
-  const successMessage = (location.state as LocationState | null)?.message ?? "";
+  const successMessage =
+    (location.state as LocationState | null)?.message ?? "";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,7 +24,9 @@ export default function Login() {
   const handleSubmit = async () => {
     const result = loginSchema.safeParse({ email: email.trim(), password });
     if (!result.success) {
-      setError(result.error.issues[0]?.message || MESSAGES.common.validationFailed);
+      setError(
+        result.error.issues[0]?.message || MESSAGES.common.validationFailed,
+      );
       return;
     }
 
@@ -43,21 +46,26 @@ export default function Login() {
       <div className="flex w-full max-w-6xl items-center justify-between gap-12">
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg md:p-10">
           <div className="mb-8 text-center">
-            <h1 className="mb-2 text-2xl font-bold text-gray-800">Welcome back!</h1>
-            <p className="text-sm text-gray-500">Sign in to access your dashboard</p>
+            <h1 className="mb-2 text-2xl font-bold text-gray-800">
+              Welcome back!
+            </h1>
+            <p className="text-sm text-gray-500">
+              Sign in to access your dashboard
+            </p>
           </div>
 
           {successMessage ? (
             <AuthAlert variant="success">{successMessage}</AuthAlert>
           ) : null}
 
-          {error ? (
-            <AuthAlert>{error}</AuthAlert>
-          ) : null}
+          {error ? <AuthAlert>{error}</AuthAlert> : null}
 
           <div className="space-y-5">
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700" htmlFor="email">
+              <label
+                className="mb-2 block text-sm font-medium text-gray-700"
+                htmlFor="email"
+              >
                 Email Address
               </label>
               <div className="relative">
@@ -79,7 +87,10 @@ export default function Login() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700" htmlFor="password">
+              <label
+                className="mb-2 block text-sm font-medium text-gray-700"
+                htmlFor="password"
+              >
                 Password
               </label>
               <div className="relative">
@@ -109,36 +120,114 @@ export default function Login() {
               {isLoading ? "Signing in..." : "Login"}
             </button>
             <div className="text-center">
-              <Link className="text-sm font-medium text-blue-600 hover:text-blue-700" to="/forgot-password">Forgot password?</Link>
+              <Link
+                className="text-sm font-medium text-blue-600 hover:text-blue-700"
+                to="/forgot-password"
+              >
+                Forgot password?
+              </Link>
             </div>
           </div>
-
         </div>
 
         <div className="hidden flex-1 items-center justify-center lg:flex">
           <div className="w-full max-w-md">
             <svg className="h-auto w-full" viewBox="0 0 400 300">
               <circle cx="200" cy="150" fill="#EFF6FF" r="120" />
-              <rect fill="#3B82F6" height="8" rx="4" width="240" x="80" y="200" />
-              <rect fill="#1E40AF" height="80" rx="4" width="120" x="140" y="160" />
-              <rect fill="#60A5FA" height="60" rx="2" width="110" x="145" y="165" />
-              <path d="M 120 240 L 280 240 L 270 250 L 130 250 Z" fill="#1E40AF" />
+              <rect
+                fill="#3B82F6"
+                height="8"
+                rx="4"
+                width="240"
+                x="80"
+                y="200"
+              />
+              <rect
+                fill="#1E40AF"
+                height="80"
+                rx="4"
+                width="120"
+                x="140"
+                y="160"
+              />
+              <rect
+                fill="#60A5FA"
+                height="60"
+                rx="2"
+                width="110"
+                x="145"
+                y="165"
+              />
+              <path
+                d="M 120 240 L 280 240 L 270 250 L 130 250 Z"
+                fill="#1E40AF"
+              />
               <circle cx="100" cy="140" fill="#DBEAFE" r="20" />
-              <path d="M 100 160 Q 100 180 80 200 L 120 200 Q 100 180 100 160" fill="#93C5FD" />
-              <rect fill="#FFF" height="35" rx="2" stroke="#3B82F6" strokeWidth="2" width="30" x="270" y="190" />
+              <path
+                d="M 100 160 Q 100 180 80 200 L 120 200 Q 100 180 100 160"
+                fill="#93C5FD"
+              />
+              <rect
+                fill="#FFF"
+                height="35"
+                rx="2"
+                stroke="#3B82F6"
+                strokeWidth="2"
+                width="30"
+                x="270"
+                y="190"
+              />
               <ellipse cx="285" cy="190" fill="#3B82F6" rx="15" ry="4" />
-              <path d="M 300 200 Q 310 200 310 210 Q 310 220 300 220" fill="none" stroke="#3B82F6" strokeWidth="2" />
+              <path
+                d="M 300 200 Q 310 200 310 210 Q 310 220 300 220"
+                fill="none"
+                stroke="#3B82F6"
+                strokeWidth="2"
+              />
               <circle cx="320" cy="100" fill="#10B981" opacity="0.9" r="15" />
-              <path d="M 314 100 L 318 104 L 326 96" fill="none" stroke="white" strokeLinecap="round" strokeWidth="2" />
+              <path
+                d="M 314 100 L 318 104 L 326 96"
+                fill="none"
+                stroke="white"
+                strokeLinecap="round"
+                strokeWidth="2"
+              />
               <circle cx="340" cy="130" fill="#10B981" opacity="0.9" r="15" />
-              <path d="M 334 130 L 338 134 L 346 126" fill="none" stroke="white" strokeLinecap="round" strokeWidth="2" />
-              <line opacity="0.5" stroke="#3B82F6" strokeLinecap="round" strokeWidth="3" x1="60" x2="90" y1="80" y2="80" />
-              <line opacity="0.5" stroke="#3B82F6" strokeLinecap="round" strokeWidth="3" x1="60" x2="110" y1="95" y2="95" />
+              <path
+                d="M 334 130 L 338 134 L 346 126"
+                fill="none"
+                stroke="white"
+                strokeLinecap="round"
+                strokeWidth="2"
+              />
+              <line
+                opacity="0.5"
+                stroke="#3B82F6"
+                strokeLinecap="round"
+                strokeWidth="3"
+                x1="60"
+                x2="90"
+                y1="80"
+                y2="80"
+              />
+              <line
+                opacity="0.5"
+                stroke="#3B82F6"
+                strokeLinecap="round"
+                strokeWidth="3"
+                x1="60"
+                x2="110"
+                y1="95"
+                y2="95"
+              />
             </svg>
             <div className="mt-8 text-center">
-              <h2 className="mb-2 text-2xl font-bold text-gray-800">Manage Your Projects</h2>
+              <h2 className="mb-2 text-2xl font-bold text-gray-800">
+                Manage Your Projects
+              </h2>
               <p className="text-gray-600">
-                Track progress, collaborate with teams, and deliver results faster with Tasko.
+                Track progress, collaborate with teams, and deliver results
+                faster with Tasko.
               </p>
             </div>
           </div>

@@ -16,10 +16,10 @@ export const membersService = {
     return (await api.get("/admin/members", { params })).data;
   },
   async blockMember(id: string) {
-    return (await api.put(`/admin/members/${id}/block`)).data;
+    return (await api.patch(`/admin/members/${id}/block`)).data;
   },
   async unblockMember(id: string) {
-    return (await api.put(`/admin/members/${id}/unblock`)).data;
+    return (await api.patch(`/admin/members/${id}/unblock`)).data;
   },
   async inviteMember(data: InviteMemberRequest) {
     return (await api.post("/admin/members/invite", data)).data;

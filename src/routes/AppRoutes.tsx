@@ -1,16 +1,69 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useNavigate,
+} from "react-router-dom";
+import { useEffect, useState } from "react";
 import Dashboard from "../features/dashboard/components/DashboardPage";
 import LandingPage from "../features/landing/components/LandingPage";
-import { AcceptInvitePage, ForgotPasswordPage, LoginPage, ResetPasswordPage, UserAuth, VerifyForgotOtpPage } from "../features/auth";
+import {
+  AcceptInvitePage,
+  ForgotPasswordPage,
+  LoginPage,
+  ResetPasswordPage,
+  UserAuth,
+  VerifyForgotOtpPage,
+} from "../features/auth";
+import { authService } from "../features/auth/auth.service";
 
 function DashboardRoute() {
   const user = UserAuth((state) => state.user);
+  const [checking, setChecking] = useState(true);
+  const navigate = useNavigate();
 
-  if (!user) {
+  useEffect(() => {
+    if (!user) {
+      setChecking(false);
+      return;
+    }
+
+    const verifySession = async () => {
+      try {
+        const response = await authService.getMe();
+        const apiUser = response.data?.user ?? response.user;
+
+        if (!apiUser) {
+          throw new Error("Unauthorized");
+        }
+
+        UserAuth.getState().login(apiUser, UserAuth.getState().token ?? "");
+      } catch (error) {
+        UserAuth.getState().logout();
+        navigate("/login", { replace: true });
+      } finally {
+        setChecking(false);
+      }
+    };
+
+    void verifySession();
+  }, [navigate, user]);
+
+  if (!user && !checking) {
     return <Navigate replace to="/login" />;
   }
 
-  return <Dashboard userName={user.name} userRole={user.role ?? "Employee"} />;
+  if (checking) {
+    return null;
+  }
+
+  return (
+    <Dashboard
+      userName={user?.name ?? ""}
+      userRole={user?.role ?? "Employee"}
+    />
+  );
 }
 
 export default function AppRoutes() {
