@@ -1,8 +1,14 @@
+export type UserRole = "SUPER_ADMIN" | "ADMIN" | "USER";
+
 export type AuthUser = {
   id: string;
   name: string;
   email: string;
-  role?: string;
+  role?: UserRole;
+  status?: "ACTIVE" | "BLOCKED";
+  designation?: string;
+  joiningDate?: string;
+  profileImage?: string;
 };
 
 export type LoginRequest = {
@@ -25,6 +31,7 @@ export type ResetPasswordRequest = {
 export type InviteMemberRequest = {
   name: string;
   email: string;
+  designation: string;
   role: "USER" | "ADMIN";
 };
 

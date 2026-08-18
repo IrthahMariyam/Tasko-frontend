@@ -15,6 +15,8 @@ api.interceptors.request.use(
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    } else {
+      delete config.headers.Authorization;
     }
 
     return config;
@@ -97,6 +99,7 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null);
 
+        delete api.defaults.headers.common["Authorization"];
         UserAuth.getState().logout();
         return Promise.reject(refreshError);
       } finally {

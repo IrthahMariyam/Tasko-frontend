@@ -127,7 +127,7 @@ export default function TaskoLanding() {
               className="rounded-lg bg-indigo-600 px-5 py-2 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
               to="/login"
             >
-              Join Tasko
+              Login
             </Link>
           </div>
         </div>
@@ -154,13 +154,7 @@ export default function TaskoLanding() {
               className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-indigo-700 hover:shadow-xl"
               to="/login"
             >
-              Get Started <ArrowRight className="h-5 w-5" />
-            </Link>
-            <Link
-              className="rounded-xl border border-slate-200 bg-white px-8 py-4 text-center text-lg font-semibold text-slate-700 shadow-md transition hover:bg-slate-50"
-              to="/login"
-            >
-              Login
+              Login <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
           <div className="mt-10 flex flex-wrap gap-6 text-sm font-medium text-slate-600">
@@ -323,7 +317,7 @@ export default function TaskoLanding() {
                 className="rounded-xl bg-white px-8 py-4 text-lg font-semibold text-indigo-600 shadow-lg transition hover:bg-slate-50"
                 to="/login"
               >
-                Get started
+                Login
               </Link>
             </div>
           </div>

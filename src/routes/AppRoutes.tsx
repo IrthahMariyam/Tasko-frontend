@@ -5,7 +5,7 @@ import {
   Routes,
   useNavigate,
 } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import Dashboard from "../features/dashboard/components/DashboardPage";
 import LandingPage from "../features/landing/components/LandingPage";
 import {
@@ -16,7 +16,7 @@ import {
   UserAuth,
   VerifyForgotOtpPage,
 } from "../features/auth";
-import { authService } from "../features/auth/auth.service";
+import { authService } from "../shared/api/auth.service";
 
 function DashboardRoute() {
   const user = UserAuth((state) => state.user);
@@ -66,13 +66,18 @@ function DashboardRoute() {
   );
 }
 
+function PublicRoute({ children }: { children: ReactNode }) {
+  const user = UserAuth((state) => state.user);
+  return user ? <Navigate replace to="/dashboard" /> : children;
+}
+
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<LandingPage />} path="/" />
-        <Route element={<LoginPage />} path="/login" />
-        <Route element={<ForgotPasswordPage />} path="/forgot-password" />
+        <Route element={<PublicRoute><LoginPage /></PublicRoute>} path="/login" />
+        <Route element={<PublicRoute><ForgotPasswordPage /></PublicRoute>} path="/forgot-password" />
         <Route element={<VerifyForgotOtpPage />} path="/verify-forgot-otp" />
         <Route element={<ResetPasswordPage />} path="/reset-password" />
         <Route element={<AcceptInvitePage />} path="/member/accept" />

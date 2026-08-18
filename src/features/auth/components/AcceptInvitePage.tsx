@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Lock, Mail, User } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AuthAlert } from "./AuthAlert";
-import { authService } from "../auth.service";
+import { authService } from "../../../shared/api/auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { TaskoBrand } from "../../dashboard/components/DashboardShell";
 import { setPasswordSchema } from "../utils/validators";

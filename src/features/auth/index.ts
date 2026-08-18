@@ -4,4 +4,4 @@ export { default as LoginPage } from "./components/LoginPage";
 export { default as ResetPasswordPage } from "./components/ResetPasswordPage";
 export { default as VerifyForgotOtpPage } from "./components/VerifyForgotOtpPage";
 export { UserAuth } from "./stores/authStore";
-export { authService } from "./auth.service";
+export { authService } from "../../shared/api/auth.service";

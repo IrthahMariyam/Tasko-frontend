@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowRight, Mail, User, X } from "lucide-react";
-import { membersService } from "../api/users.service";
+import { ArrowRight, BriefcaseBusiness, Mail, User, X } from "lucide-react";
+import { membersService } from "../../../shared/api/user.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { inviteMemberSchema } from "../../auth/utils/validators";
 import { MESSAGES } from "../../../shared/constants/messages";
@@ -9,16 +9,24 @@ type InviteMemberModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onSuccess?: () => void;
+  defaultRole?: "USER" | "ADMIN";
+ 
 };
+
+
 
 export default function InviteMemberModal({
   isOpen,
   onClose,
   onSuccess,
+  defaultRole,
+ 
 }: InviteMemberModalProps) {
+  const initialRole = defaultRole ?? "USER";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<"USER" | "ADMIN">("USER");
+  const [designation, setDesignation] = useState("");
+  const [role, setRole] = useState<"USER" | "ADMIN">(initialRole);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [inviteLink, setInviteLink] = useState("");
@@ -26,10 +34,14 @@ export default function InviteMemberModal({
 
   if (!isOpen) return null;
 
+  const effectiveRole = defaultRole ?? role;
+  const showRoleSelect = defaultRole === undefined;
+
   const reset = () => {
     setName("");
     setEmail("");
-    setRole("USER");
+    setDesignation("");
+    setRole(initialRole);
     setError("");
     setSuccess("");
     setInviteLink("");
@@ -48,7 +60,8 @@ export default function InviteMemberModal({
     const result = inviteMemberSchema.safeParse({
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      role,
+      designation: designation.trim(),
+      role: effectiveRole,
     });
 
     if (!result.success) {
@@ -63,13 +76,18 @@ export default function InviteMemberModal({
       const response = await membersService.inviteMember({
         name: name.trim(),
         email: email.trim().toLowerCase(),
-        role,
+        designation: designation.trim(),
+        role: effectiveRole,
       });
       setSuccess(MESSAGES.users.invitationSentSuccessfully);
-      setInviteLink(response.inviteLink ?? "");
+       setInviteLink(response.inviteLink ?? "");
+      // setInviteLink(
+      //   response.inviteLink ? normalizeInviteLink(response.inviteLink) : "",
+      // );
       setName("");
       setEmail("");
-      setRole("USER");
+      setDesignation("");
+      setRole(initialRole);
       if (onSuccess) onSuccess();
     } catch (caughtError) {
       setError(getApiErrorMessage(caughtError));
@@ -83,9 +101,9 @@ export default function InviteMemberModal({
       <div className="w-full max-w-lg rounded-lg bg-white shadow-xl">
         <div className="flex items-start justify-between border-b border-slate-200 px-6 py-5">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Invite member</h2>
+            <h2 className="text-lg font-bold text-slate-900">Invite Member</h2>
             <p className="mt-1 text-sm text-slate-500">
-              Send a secure Tasko setup link to a teammate.
+              Send a secure Tasko setup link to the selected user type.
             </p>
           </div>
           <button
@@ -170,22 +188,44 @@ export default function InviteMemberModal({
           <div>
             <label
               className="mb-2 block text-sm font-semibold text-slate-700"
-              htmlFor="invite-role"
+              htmlFor="invite-designation"
             >
-              Role
+              Designation
             </label>
-            <select
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-              id="invite-role"
-              onChange={(event) =>
-                setRole(event.target.value as "USER" | "ADMIN")
-              }
-              value={role}
-            >
-              <option value="USER">Employee</option>
-              <option value="ADMIN">Admin</option>
-            </select>
+            <div className="relative">
+              <BriefcaseBusiness className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                className="w-full rounded-lg border border-slate-200 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                id="invite-designation"
+                onChange={(event) => setDesignation(event.target.value)}
+                placeholder="Project Manager"
+                type="text"
+                value={designation}
+              />
+            </div>
           </div>
+
+          {showRoleSelect ? (
+            <div>
+              <label
+                className="mb-2 block text-sm font-semibold text-slate-700"
+                htmlFor="invite-role"
+              >
+                Role
+              </label>
+              <select
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                id="invite-role"
+                onChange={(event) =>
+                  setRole(event.target.value as "USER" | "ADMIN")
+                }
+                value={role}
+              >
+                <option value="USER">Employee</option>
+                <option value="ADMIN">Admin</option>
+              </select>
+            </div>
+          ) : null}
         </div>
 
         <div className="flex flex-col-reverse gap-3 border-t border-slate-200 px-6 py-5 sm:flex-row sm:justify-end">

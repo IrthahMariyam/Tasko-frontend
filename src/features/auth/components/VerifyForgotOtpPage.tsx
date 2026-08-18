@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { OtpInput } from "./OtpInput";
 import { AuthAlert } from "./AuthAlert";
-import { authService } from "../auth.service";
+import { authService } from "../../../shared/api/auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { verifyOtpSchema } from "../utils/validators";
 import { MESSAGES } from "../../../shared/constants/messages";

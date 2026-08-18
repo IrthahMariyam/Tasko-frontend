@@ -1,5 +1,5 @@
-import api from "../../shared/api/http";
-import { getApiErrorMessage } from "../../shared/lib/api-error";
+import api from "./http";
+import { getApiErrorMessage } from "../lib/api-error";
 import type {
   ForgotPasswordRequest,
   LoginRequest,
@@ -26,27 +26,21 @@ export const authService = {
     return (await api.post("/auth/reset-password", data)).data;
   },
   async login(data: LoginRequest) {
-    const res = await api.post("/auth/login", data);
-    return res.data;
+    return (await api.post("/auth/login", data)).data;
   },
-
   async logout(data: LogoutRequest) {
-    const res = await api.post("/auth/logout", data);
-    return res.data;
+    return (await api.post("/auth/logout", data)).data;
   },
-
   async getMe() {
-    const res = await api.get("/auth/me");
-    return res.data;
+    return (await api.get("/auth/me")).data;
   },
-
+  async updateProfileImage(profileImage: string) {
+    return (await api.patch("/auth/profile/image", { profileImage })).data;
+  },
   async verifyInvite(data: VerifyInviteRequest) {
-    const res = await api.post("/admin/verify-members", data);
-    return res.data;
+    return (await api.post("/admin/verify-members", data)).data;
   },
-
   async setPassword(data: SetPasswordRequest) {
-    const res = await api.post("/auth/set-password", data);
-    return res.data;
+    return (await api.post("/auth/set-password", data)).data;
   },
 };

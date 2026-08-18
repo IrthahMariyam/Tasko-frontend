@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { authService } from "../auth.service";
+import { authService } from "../../../shared/api/auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { UserAuth, type AuthState } from "../stores/authStore";
 import type { LoginRequest } from "../../../entities/user/model/types";
@@ -25,6 +25,10 @@ export function useLogin() {
         name: userPayload.name ?? data.email.split("@")[0],
         email: userPayload.email ?? data.email,
         role: userPayload.role ?? "",
+        status: userPayload.status ?? "ACTIVE",
+        designation: userPayload.designation ?? "",
+        joiningDate: userPayload.joiningDate ?? "",
+        profileImage: userPayload.profileImage ?? "",
       };
 
       loginStore(user, token);

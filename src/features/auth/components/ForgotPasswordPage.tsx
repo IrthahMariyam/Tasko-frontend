@@ -1,13 +1,34 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthAlert } from "./AuthAlert";
-import { authService } from "../auth.service";
+import { authService } from "../../../shared/api/auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { forgotPasswordSchema } from "../utils/validators";
 import { MESSAGES } from "../../../shared/constants/messages";
+import { UserAuth } from "../stores/authStore";
 
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
+  const user = UserAuth((state) => state.user);
+
+  if (user?.role === "SUPER_ADMIN") {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-blue-50 p-4">
+        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg text-center">
+          <h1 className="text-2xl font-bold">Access Denied</h1>
+          <p className="mt-2 text-sm text-gray-500">
+            Super admin accounts cannot reset passwords.
+          </p>
+          <Link
+            className="mt-5 block text-center text-sm text-blue-600"
+            to="/dashboard"
+          >
+            Back to dashboard
+          </Link>
+        </div>
+      </div>
+    );
+  }
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -40,7 +61,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
         <h1 className="text-2xl font-bold">Forgot password</h1>
         <p className="mt-2 text-sm text-gray-500">
-          Enter your email to receive an OTP. Admin passwords cannot be reset.
+          Enter your email to receive an OTP. Super admin passwords cannot be reset.
         </p>
         {error && <AuthAlert>{error}</AuthAlert>}
         <input
