@@ -10,6 +10,9 @@ import { UserAuth } from "../stores/authStore";
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
   const user = UserAuth((state) => state.user);
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   if (user?.role === "SUPER_ADMIN") {
     return (
@@ -29,10 +32,6 @@ export default function ForgotPasswordPage() {
       </div>
     );
   }
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
   const submit = async () => {
     const result = forgotPasswordSchema.safeParse({
       email: email.trim().toLowerCase(),

@@ -20,12 +20,11 @@ import { authService } from "../shared/api/auth.service";
 
 function DashboardRoute() {
   const user = UserAuth((state) => state.user);
-  const [checking, setChecking] = useState(true);
+  const [checking, setChecking] = useState(() => Boolean(user));
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!user) {
-      setChecking(false);
       return;
     }
 
@@ -39,7 +38,7 @@ function DashboardRoute() {
         }
 
         UserAuth.getState().login(apiUser, UserAuth.getState().token ?? "");
-      } catch (error) {
+      } catch {
         UserAuth.getState().logout();
         navigate("/login", { replace: true });
       } finally {

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, BriefcaseBusiness, Mail, User, X } from "lucide-react";
-import { membersService } from "../../../shared/api/user.service";
+import { designationsService, membersService, type Designation } from "../../../shared/api/user.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { inviteMemberSchema } from "../../auth/utils/validators";
 import { MESSAGES } from "../../../shared/constants/messages";
@@ -26,11 +26,16 @@ export default function InviteMemberModal({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [designation, setDesignation] = useState("");
+  const [designations, setDesignations] = useState<Designation[]>([]);
   const [role, setRole] = useState<"USER" | "ADMIN">(initialRole);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [inviteLink, setInviteLink] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) void designationsService.list().then((response) => setDesignations(response.data ?? [])).catch(() => setDesignations([]));
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -194,14 +199,10 @@ export default function InviteMemberModal({
             </label>
             <div className="relative">
               <BriefcaseBusiness className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                className="w-full rounded-lg border border-slate-200 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                id="invite-designation"
-                onChange={(event) => setDesignation(event.target.value)}
-                placeholder="Project Manager"
-                type="text"
-                value={designation}
-              />
+              <select className="w-full rounded-lg border border-slate-200 py-3 pl-10 pr-3 text-sm outline-none" id="invite-designation" onChange={(event) => setDesignation(event.target.value)} value={designation}>
+                <option value="">Select designation</option>
+                {designations.map((item) => <option key={item.id} value={item.name}>{item.name}</option>)}
+              </select>
             </div>
           </div>
 

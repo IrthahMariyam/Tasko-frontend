@@ -6,7 +6,7 @@ import type {
   LogoutRequest,
   SetPasswordRequest,
   VerifyInviteRequest,
-  VerifyForgotOtpRequest,
+  VerifyOtpRequest,
   ResetPasswordRequest,
 } from "../../entities/user/model/types";
 
@@ -19,10 +19,18 @@ export const authService = {
   async resendForgotOtp(data: ForgotPasswordRequest) {
     return (await api.post("/auth/resend-forgot-otp", data)).data;
   },
-  async verifyForgotOtp(data: VerifyForgotOtpRequest) {
-    return (await api.post("/auth/verify-forgot-otp", data)).data;
+  async verifyOtp(data: VerifyOtpRequest) {
+    return (await api.post("/auth/verify-otp", data)).data;
   },
-  async resetPassword(data: ResetPasswordRequest) {
+  async sendChangePasswordOtp() {
+    return (await api.post("/auth/change-password/send-otp")).data;
+  },
+  async verifyChangePasswordOtp(otp: string) {
+    return (await api.post("/auth/change-password/verify-otp", { otp })).data;
+  },
+  async resetChangePassword(data: Omit<ResetPasswordRequest, "email">) {
+    return (await api.post("/auth/change-password/reset", data)).data;
+  },  async resetPassword(data: ResetPasswordRequest) {
     return (await api.post("/auth/reset-password", data)).data;
   },
   async login(data: LoginRequest) {
@@ -33,6 +41,9 @@ export const authService = {
   },
   async getMe() {
     return (await api.get("/auth/me")).data;
+  },
+  async changePassword(data: { currentPassword: string; newPassword: string; confirmPassword: string }) {
+    return (await api.patch("/auth/profile/password", data)).data;
   },
   async updateProfileImage(profileImage: string) {
     return (await api.patch("/auth/profile/image", { profileImage })).data;

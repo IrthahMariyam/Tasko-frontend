@@ -30,7 +30,7 @@ export default function VerifyForgotOtpPage() {
     setLoading(true);
     setError("");
     try {
-      await authService.verifyForgotOtp({ email, otp });
+      await authService.verifyOtp({ email, otp });
       navigate("/reset-password", { state: { email } });
     } catch (err) {
       setError(getApiErrorMessage(err));

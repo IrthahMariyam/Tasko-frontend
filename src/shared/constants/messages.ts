@@ -9,7 +9,12 @@ export const MESSAGES = {
     passwordResetSuccessful: "Password reset successfully. Please login.",
     passwordSetSuccessful: "Password set successfully. Please login to Tasko.",
   },
-  users: {
+  profile: {
+    imageTooLarge: "Choose an image smaller than 4 MB.",
+    imageSaveFailed: "Profile image could not be saved.",
+    imageReadFailed: "The selected image could not be read.",
+    passwordChangeOtpSent: "An OTP has been sent to your email for password change.",
+  },  users: {
     invitationSentSuccessfully: "Invitation sent successfully",
   },
   validation: {

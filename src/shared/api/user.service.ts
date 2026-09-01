@@ -12,6 +12,15 @@ export type Member = {
   status: string;
 };
 
+export type Designation = { id: string; name: string };
+
+export const designationsService = {
+  async list() { return (await api.get("/admin/designations")).data; },
+  async create(name: string) { return (await api.post("/admin/designations", { name })).data; },
+  async update(id: string, name: string) { return (await api.patch(`/admin/designations/${id}`, { name })).data; },
+  async remove(id: string) { return (await api.delete(`/admin/designations/${id}`)).data; },
+};
+
 export type MemberQuery = { page?: number; limit?: number; search?: string };
 
 export const membersService = {

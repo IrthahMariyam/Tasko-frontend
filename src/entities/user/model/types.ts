@@ -21,7 +21,7 @@ export type LogoutRequest = {
 };
 
 export type ForgotPasswordRequest = { email: string };
-export type VerifyForgotOtpRequest = { email: string; otp: string };
+export type VerifyOtpRequest = { email: string; otp: string };
 export type ResetPasswordRequest = {
   email: string;
   newPassword: string;

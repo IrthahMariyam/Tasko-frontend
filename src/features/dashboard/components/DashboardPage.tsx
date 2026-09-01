@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import type { ChangeEvent, ReactNode } from "react";
 import {
   UserPlus,
@@ -11,12 +12,14 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import DashboardShell from "./DashboardShell";
+import DesignationManager from "./DesignationManager";
 import { superAdminNavItems, adminNavItems, userNavItems } from "../utils/navItems";
 import InviteMemberModal from "../../users/components/InviteMemberModal";
-import { membersService, type Member } from "../../../shared/api/user.service";
+import { designationsService, membersService, type Designation, type Member } from "../../../shared/api/user.service";
 import { authService } from "../../../shared/api/auth.service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { UserAuth } from "../../auth/stores/authStore";
+import { MESSAGES } from "../../../shared/constants/messages";
 import type { AuthUser } from "../../../entities/user/model/types";
 
 type DashboardProps = { userName: string; userRole?: string };
@@ -64,7 +67,11 @@ function TeamDashboard({ userName, userRole }: DashboardProps) {
   }, [limit, page, search]);
 
   useEffect(() => {
-    void loadMembers();
+    const timeoutId = window.setTimeout(() => {
+      void loadMembers();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [loadMembers]);
 
   const navItems = useMemo(
@@ -100,11 +107,15 @@ function TeamDashboard({ userName, userRole }: DashboardProps) {
                   ? "Profile"
                   : activeTab === "Members"
                   ? "Members"
+                  : activeTab === "Designations"
+                  ? "Designations"
                   : "Dashboard"}
               </h1>
               <p className="mt-1 text-sm text-slate-500">
                 {activeTab === "Profile"
                   ? "Manage your personal profile details."
+                  : activeTab === "Designations"
+                  ? "Create and maintain workspace designations."
                   : "Manage your Tasko workspace members."}
               </p>
             </div>
@@ -135,7 +146,7 @@ function TeamDashboard({ userName, userRole }: DashboardProps) {
                   {inviteTitle}
                 </button>
               </div>
-            ) : activeTab !== "Profile" ? (
+            ) : activeTab !== "Profile" && activeTab !== "Designations" ? (
               <button
                 className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
                 onClick={() => setIsInviteOpen(true)}
@@ -173,6 +184,8 @@ function TeamDashboard({ userName, userRole }: DashboardProps) {
             </div>
           ) : activeTab === "Profile" ? (
             <ProfilePanel user={currentUser} />
+          ) : activeTab === "Designations" ? (
+            <DesignationManager />
           ) : (
             <MemberTable
               members={members}
@@ -198,6 +211,7 @@ function TeamDashboard({ userName, userRole }: DashboardProps) {
         
       />
       <MemberProfileModal
+        key={selectedMember?.id ?? "closed"}
         member={selectedMember}
         canEditDesignation={
           (role === "ADMIN" && selectedMember?.role === "USER") ||
@@ -253,6 +267,8 @@ function MemberTable({
   total: number;
   limit: number;
 }) {
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <table className="w-full text-left text-sm">
@@ -350,21 +366,20 @@ function MemberTable({
         <div className="text-sm text-slate-600">
           Showing {members.length} of {total} members
         </div>
-        <div className="flex items-center gap-2">
-          <button
+        <div className="flex items-center gap-2">          <button
             disabled={page <= 1}
             onClick={() => setPage(page - 1)}
             className="rounded bg-slate-100 px-3 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           >
             Prev
           </button>
-          <span className="text-sm">Page {page}</span>
+          <span className="text-sm">Page {page} out of {totalPages}</span>
           <button
-            disabled={page * limit >= total}
+            disabled={page >= totalPages}
             onClick={() => setPage(page + 1)}
             className="rounded bg-slate-100 px-3 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Next
+            Next 
           </button>
         </div>
       </div>
@@ -384,13 +399,19 @@ function MemberProfileModal({
   onSaved: () => void;
 }) {
   const [designation, setDesignation] = useState("");
+  const [designations, setDesignations] = useState<Designation[]>([]);
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    setDesignation(member?.designation ?? "");
-    setError("");
-  }, [member]);
+    const timeoutId = window.setTimeout(() => {
+      void designationsService
+        .list()
+        .then((response) => setDesignations(response.data ?? []))
+        .catch(() => setDesignations([]));
+    }, 0);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   if (!member) return null;
 
@@ -440,12 +461,19 @@ function MemberProfileModal({
 
         <p className="mt-6 text-sm font-semibold text-slate-700">Designation</p>
         {canEditDesignation ? (
-          <input
+          <select
             className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
             id="member-designation"
             onChange={(event) => setDesignation(event.target.value)}
             value={designation}
-          />
+          >
+            <option value="">Select designation</option>
+            {designations.map((item) => (
+              <option key={item.id} value={item.name}>
+                {item.name}
+              </option>
+            ))}
+          </select>
         ) : (
           <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
             {member.designation || "Not assigned"}
@@ -509,20 +537,16 @@ function UserDashboard({ userName, userRole }: DashboardProps) {
   );
 }
 
-function ProfilePanel({ user }: { user: AuthUser | null }) {
+function ProfilePanel({ user }: { user: AuthUser | null }) {  
+  const navigate = useNavigate();
+
   const [profileImage, setProfileImage] = useState<string>(
     user?.profileImage && user.profileImage.trim() ? user.profileImage : "",
   );
   const [imageError, setImageError] = useState("");
+  const [otperror, setError] = useState("");
   const [isUploadingImage, setIsUploadingImage] = useState(false);
 
-  useEffect(() => {
-    if (user?.profileImage && user.profileImage.trim()) {
-      setProfileImage(user.profileImage);
-    } else {
-      setProfileImage("");
-    }
-  }, [user]);
 
   const initials = (user?.name ?? "User")
     .split(" ")
@@ -535,7 +559,7 @@ function ProfilePanel({ user }: { user: AuthUser | null }) {
     const file = event.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/") || file.size > 4 * 1024 * 1024) {
-      setImageError("Choose an image smaller than 4 MB.");
+      setImageError(MESSAGES.profile.imageTooLarge);
       return;
     }
 
@@ -547,7 +571,7 @@ function ProfilePanel({ user }: { user: AuthUser | null }) {
       try {
         const response = await authService.updateProfileImage(image);
         const updatedUser = response.data?.user;
-        if (!updatedUser) throw new Error("Profile image could not be saved.");
+        if (!updatedUser) throw new Error(MESSAGES.profile.imageSaveFailed);
         UserAuth.getState().login(updatedUser, UserAuth.getState().token ?? "");
         setProfileImage(updatedUser.profileImage ?? "");
       } catch (error) {
@@ -557,12 +581,25 @@ function ProfilePanel({ user }: { user: AuthUser | null }) {
       }
     };
     reader.onerror = () => {
-      setImageError("The selected image could not be read.");
+      setImageError(MESSAGES.profile.imageReadFailed);
       setIsUploadingImage(false);
     };
     reader.readAsDataURL(file);
   };
 
+ const sendOtp = async () => {
+        setError("");
+    try {
+      await authService.forgotPassword({ email: user?.email ?? "" });
+      navigate("/verify-forgot-otp", {
+        state: { email: user?.email ?? "" },
+      });
+      alert(MESSAGES.profile.passwordChangeOtpSent);
+    } catch (otperror) {
+      setError(getApiErrorMessage(otperror));
+    } 
+           
+  };
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -591,8 +628,15 @@ function ProfilePanel({ user }: { user: AuthUser | null }) {
               type="file"
             />
           </label>
-          {imageError ? (
-            <p className="mt-2 text-sm text-rose-600">{imageError}</p>
+          <button
+            className="mt-3 rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50"
+            type="button"
+            onClick={() => void sendOtp()}
+          >
+            Change password
+          </button>
+          {(otperror || imageError) ? (
+            <p className="mt-2 text-sm text-rose-600">{otperror || imageError}</p>
           ) : null}
         </div>
       </div>
